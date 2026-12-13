@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "NonInnerAutomorphism.gaschutz_non_inner_p_power_automorphism",
+    "NonInnerAutomorphism.gaschutz_hasNonInnerAut_of_card_gt_prime"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

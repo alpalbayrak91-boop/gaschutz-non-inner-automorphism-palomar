@@ -1,0 +1,170 @@
+version: "v0.4"
+
+project:
+  name: "Gaschütz's Theorem: Non-Abelian Finite p-Groups Have Non-Inner p-Power Automorphisms"
+  description: >-
+    Standalone Lean 4 / Mathlib formalization of Gaschütz's theorem (1966):
+    every non-abelian finite p-group G admits an automorphism that is not
+    inner and whose order in Aut(G) is a power of p
+    (NonInnerAutomorphism.gaschutz_non_inner_p_power_automorphism), together
+    with Gaschütz's corollary that every finite p-group of order greater than
+    p has a non-inner automorphism
+    (NonInnerAutomorphism.gaschutz_hasNonInnerAut_of_card_gt_prime). Both
+    statements are taken verbatim from
+    FormalConjectures/Wikipedia/NonInnerAutomorphism.lean in
+    google-deepmind/formal-conjectures, where they are tagged
+    `research solved` with `sorry` bodies.
+  authors:
+    - "Alp Albayrak"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Alp Albayrak"
+
+classification:
+  arxiv: ["math.GR"]
+  msc2020: ["20D15", "20D45"]
+
+sources:
+  - title: "Nichtabelsche p-Gruppen besitzen äussere p-Automorphismen"
+    authors:
+      - "Wolfgang Gaschütz"
+    id: "doi:10.1016/0021-8693(66)90045-7"
+    type: "paper"
+    location: "Journal of Algebra 4 (1966), 1-2"
+    relationship: "formalizes"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: >-
+      Proves that a non-abelian finite p-group has an outer automorphism of
+      p-power order and deduces that every finite p-group of order greater
+      than p has an outer automorphism. Both results are formalized; the
+      Lean proof was written without line-by-line comparison to the
+      original two-page paper.
+  - title: "Normal p-subgroups in the group of outer automorphisms of a finite p-group"
+    authors:
+      - "Peter Schmid"
+    id: "doi:10.1007/BF01214085"
+    type: "paper"
+    location: "Mathematische Zeitschrift 147 (1976), 271-277"
+    relationship: "adapts"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: >-
+      Source of the strengthened statement proved by strong induction in
+      Solution.lean (gaschutz_strong): the non-inner p-power-order
+      automorphism can be chosen to fix Z(G) pointwise. The key step uses a
+      normal subgroup M of index p containing Z(G) and the norm map of
+      conjugation by an element outside M on Z(M).
+  - title: "Inner automorphism (Wikipedia)"
+    id: "https://en.wikipedia.org/wiki/Inner_automorphism"
+    type: "other"
+    relationship: "background"
+    license: "CC-BY-SA-4.0"
+    author_endorsement: "n/a"
+    note: >-
+      Source page cited by the upstream formal-conjectures file for the
+      statements of Gaschütz's theorem and of the open Berkovich question
+      (Kourovka Problem 4.13), which is not formalized here.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/8d74a57aadafa82413b97f04af34c2b363427eef/FormalConjectures/Wikipedia/NonInnerAutomorphism.lean"
+    relationship: "builds-on"
+    note: >-
+      Verbatim source (Apache-2.0) of NonInnerAutomorphism.HasNonInnerAut and
+      the unproved target statements gaschutz_non_inner_p_power_automorphism
+      and gaschutz_hasNonInnerAut_of_card_gt_prime.
+
+status:
+  scope: >-
+    Proved: (1) NonInnerAutomorphism.gaschutz_non_inner_p_power_automorphism:
+    for a prime p and a finite non-abelian p-group G there is φ : MulAut G
+    outside the range of MulAut.conj with orderOf φ = p ^ k for some k; and
+    (2) NonInnerAutomorphism.gaschutz_hasNonInnerAut_of_card_gt_prime: every
+    finite p-group with p < Nat.card G has a non-inner automorphism (the
+    abelian case uses an explicit non-identity automorphism). Not formalized
+    here: Abdollahi's class-2 theorem and the open Berkovich question
+    (non-inner automorphisms of exact order p), which appear in the same
+    upstream file.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "NonInnerAutomorphism.gaschutz_non_inner_p_power_automorphism"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "NonInnerAutomorphism.gaschutz_hasNonInnerAut_of_card_gt_prime"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Google)", "Claude (Anthropic)"]
+      framework: "AlpLab Cloud Agent Hub, Google Antigravity, and Claude Code"
+      tool_setup: >-
+        AI agents wrote the Lean 4 proof against Mathlib, ported it to the
+        Lean module system on Lean v4.37.0-rc1 with narrow Mathlib imports,
+        and checked Solution against Challenge with lake comparator across
+        Lean's default kernel, NanoDa and con-ron. An independent agent re-ran
+        lake comparator in a clean project before submission. No human edited
+        the Lean source.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "0 USD (subscription-based usage)"
+        hardware: "one cloud virtual machine, used for compilation"
+      prompting_notes: >-
+        The human maintainer asked the agents to formalize statements tagged
+        `research solved` in google-deepmind/formal-conjectures and to package
+        long proofs as standalone repositories with exact upstream statement
+        fidelity.
+  spend_usd: "0 USD (subscription-based usage)"
+  notes: >-
+    Produced by AI agents and mechanically checked by Lean, NanoDa and con-ron.
+    The human maintainer directed the work and is responsible for this
+    repository, but has not reviewed the Lean proof line by line.
+
+fidelity:
+  divergences: >-
+    Challenge.lean reproduces NonInnerAutomorphism.HasNonInnerAut and both
+    theorem statements character-for-character from the upstream file at
+    commit 8d74a57aadafa82413b97f04af34c2b363427eef, importing narrow Mathlib
+    modules instead of FormalConjecturesUtil. The order condition uses
+    orderOf in the finite group MulAut G; k = 0 would force φ = 1, which is
+    inner, so the statement is not satisfiable trivially.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Statements compared with the upstream file by normalized text. lake
+    comparator from Lean v4.37.0-rc1 accepted Solution against Challenge
+    with Lean's default kernel, NanoDa and con-ron, permitting only propext,
+    Classical.choice and Quot.sound. No human line-by-line proof review has
+    been performed.
+
+alignment:
+  namespaces:
+    - "NonInnerAutomorphism"
+  statements:
+    - source: "Gaschütz (1966), main theorem, as stated in FormalConjectures/Wikipedia/NonInnerAutomorphism.lean"
+      lean: "NonInnerAutomorphism.gaschutz_non_inner_p_power_automorphism"
+      module: "Solution"
+      status: "proved"
+      note: "Statement identical to formal-conjectures."
+    - source: "Gaschütz (1966), corollary for |G| > p, as stated in FormalConjectures/Wikipedia/NonInnerAutomorphism.lean"
+      lean: "NonInnerAutomorphism.gaschutz_hasNonInnerAut_of_card_gt_prime"
+      module: "Solution"
+      status: "proved"
+      note: "Statement and definition HasNonInnerAut identical to formal-conjectures."
+
+acknowledgements: >-
+  Mathlib; Wolfgang Gaschütz and Peter Schmid; google-deepmind/formal-conjectures for the target
+  statements and definitions.
